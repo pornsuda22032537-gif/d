@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новини курятини — Аргентина | chickin.club</title>
+
+  <!-- Підключення Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Підключення шрифтів Inter та Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    // Налаштування кольорової палітри та шрифтів Tailwind
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            terracotta: {
+              50: '#fdf4f1',
+              100: '#fbe6df',
+              200: '#f7c7b9',
+              300: '#f1a18a',
+              400: '#e87150',
+              500: '#d9532f',
+              600: '#c24120',
+              700: '#a23419',
+              800: '#862d18',
+              900: '#702a1a',
+            },
+            parrilla: {
+              850: '#1f1d1b',
+              900: '#171513',
+              950: '#0f0e0d',
+            },
+            gold: {
+              400: '#f0b429',
+              500: '#de911d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Плавна анімація появи модального вікна та контенту */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Приховування скролбару для горизонтальних фільтрів на мобільних пристроях */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#faf7f4] text-parrilla-900 font-sans antialiased selection:bg-terracotta-200 selection:text-terracotta-900 min-h-screen flex flex-col">
+
+  <!-- Верхній інформаційний рядок із курсом та ключовими показниками ринку -->
+  <div class="bg-parrilla-950 text-stone-300 text-xs border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium text-stone-100">chickin.club</span>
+        <span class="hidden sm:inline text-stone-400">| Птахівничий портал Аргентини — Ентре-Ріос, Буенос-Айрес, Санта-Фе</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] sm:text-xs font-medium">
+        <span class="text-gold-400">Кукурудза (Росаріо): <strong class="text-white">$184/т</strong></span>
+        <span class="hidden md:inline text-emerald-400">Соя шрот: <strong class="text-white">$362/т</strong></span>
+        <span class="text-terracotta-300">Експорт FOB: <strong class="text-white">$1,890/т</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Головна навігаційна панель -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-4">
+
+        <!-- Логотип chickin.club -->
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="flex items-center gap-3 text-left group focus:outline-none"
+          aria-label="Перейти на головну сторінку chickin.club"
+        >
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-terracotta-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- Іконка полум'я та птаха у стилі мінімалізму -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif font-bold text-xl lg:text-2xl tracking-tight text-parrilla-900">chickin<span class="text-terracotta-600">.club</span></span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">AR</span>
+            </div>
+            <p class="text-[11px] text-stone-500 hidden sm:block">Новини курятини та асадо в Аргентині</p>
+          </div>
+        </button>
+
+        <!-- Десктопна багатосторінкова навігація -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Головна навігація">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Головна / Новини</button>
+          <button data-nav="market" onclick="navigateTo('market')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Ринок та Експорт</button>
+          <button data-nav="recipes" onclick="navigateTo('recipes')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Рецепти Асадо та Кухня</button>
+          <button data-nav="farms" onclick="navigateTo('farms')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Ферми та Якість</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Про нас / Контакти</button>
+        </nav>
+
+        <!-- Пошук та кнопка мобільного меню -->
+        <div class="flex items-center gap-2">
+          <div class="relative hidden sm:block w-48 md:w-56">
+            <input
+              id="header-search-input"
+              type="search"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Пошук новин, рецептів..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-stone-100 border border-stone-200 rounded-xl text-parrilla-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 transition"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-parrilla-900 transition"
+            aria-label="Відкрити меню"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобільне випадаюче меню -->
+      <div id="mobile-menu" class="lg:hidden hidden pb-4 pt-2 border-t border-stone-100 space-y-1 animate-fade-in">
+        <div class="mb-3 px-1">
+          <input
+            id="mobile-search-input"
+            type="search"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Пошук по chickin.club..."
+            class="w-full px-3.5 py-2.5 text-sm bg-stone-100 border border-stone-200 rounded-xl text-parrilla-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:border-terracotta-500"
+          />
+        </div>
+        <button data-nav="home" onclick="navigateTo('home'); closeMobileMenu();" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Головна / Новини</button>
+        <button data-nav="market" onclick="navigateTo('market'); closeMobileMenu();" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Ринок та Експорт</button>
+        <button data-nav="recipes" onclick="navigateTo('recipes'); closeMobileMenu();" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Рецепти Асадо та Кухня</button>
+        <button data-nav="farms" onclick="navigateTo('farms'); closeMobileMenu();" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Ферми та Якість</button>
+        <button data-nav="about" onclick="navigateTo('about'); closeMobileMenu();" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Про нас / Контакти</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Контейнер для динамічних сторінок (SPA без перезавантаження) -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+    <!-- Вміст рендериться через JavaScript -->
+  </main>
+
+  <!-- Секція підписки на дайджест новин -->
+  <section class="bg-gradient-to-br from-parrilla-900 via-parrilla-850 to-terracotta-900 text-white border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-500/20 text-terracotta-200 border border-terracotta-400/30">
+            Щотижневий огляд ринку та парильї
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
+            Отримуйте зведення по курятині Аргентини на пошту
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base max-w-2xl">
+            Аналітика цін на корми, експортні контракти з Ентре-Ріосу, звіти SENASA та добірні рецепти курки на решітці щоп’ятниці від редакції <span class="text-gold-400 font-medium">chickin.club</span>.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="bg-white/10 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-white/15 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <label for="newsletter-email" class="sr-only">Електронна пошта</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                required
+                placeholder="ваш.email@приклад.com"
+                class="flex-1 px-4 py-3 rounded-xl bg-white text-parrilla-900 placeholder-stone-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+              />
+              <button
+                type="submit"
+                class="px-5 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 active:bg-terracotta-600 text-white font-semibold text-sm transition shadow-lg whitespace-nowrap"
+              >
+                Підписатися
+              </button>
+            </div>
+            <div id="newsletter-feedback" class="hidden text-xs sm:text-sm rounded-xl px-3.5 py-2.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200"></div>
+            <p class="text-[11px] text-stone-400">
+              Без спаму. Лише перевірена інформація про птахівництво, експорт та гастрономію Аргентини.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер сайту -->
+  <footer class="bg-parrilla-950 text-stone-400 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-stone-800/80">
+        <!-- Про проєкт -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-bold text-xl text-white">chickin<span class="text-terracotta-500">.club</span></span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-800 text-gold-400 font-semibold">ARGENTINA</span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-stone-400">
+            Незалежний медіапортал про ринок бройлерів, переробку, експорт, ветеринарні стандарти та культуру приготування курки на асадо в Аргентині.
+          </p>
+        </div>
+
+        <!-- Розділи -->
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-3 uppercase tracking-wider">Розділи</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-terracotta-400 transition">Головна / Новини</button></li>
+            <li><button onclick="navigateTo('market')" class="hover:text-terracotta-400 transition">Ринок та Експорт</button></li>
+            <li><button onclick="navigateTo('recipes')" class="hover:text-terracotta-400 transition">Рецепти Асадо та Кухня</button></li>
+            <li><button onclick="navigateTo('farms')" class="hover:text-terracotta-400 transition">Ферми та Якість</button></li>
+          </ul>
+        </div>
+
+        <!-- Регіони та теми -->
+        <div>
+          <h3 class="text-white font-semibold text-sm mb-3 uppercase tracking-wider">Ключові центри</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('market')" class="hover:text-terracotta-400 transition">Провінція Ентре-Ріос (Консепсьйон-дель-Уругвай)</button></li>
+            <li><button onclick="navigateTo('farms')" class="hover:text-terracotta-400 transition">Контроль та сертифікація SENASA</button></li>
+            <li><button onclick="navigateTo('recipes')" class="hover:text-terracotta-400 transition">Парилья, чимічуррі та міланеса де польо</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-terracotta-400 transition">Редакція та контакти</button></li>
+          </ul>
+        </div>
+
+        <!-- Контакти -->
+        <div class="space-y-3">
+          <h3 class="text-white font-semibold text-sm mb-3 uppercase tracking-wider">Зв’язок з редакцією</h3>
+          <p class="text-xs sm:text-sm text-stone-400">
+            Пресрелізи, аналітичні звіти та пропозиції партнерства:
+          </p>
+          <p class="text-sm font-medium text-gold-400">redaccion@chickin.club</p>
+          <p class="text-xs text-stone-500">Буенос-Айрес • Парана • Росаріо</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© <span id="current-year">2026</span> <strong class="text-stone-300">chickin.club</strong> — Усі права захищено. Інформаційний портал про курятину в Аргентині.</p>
+        <p>Дані в оглядах мають інформаційно-аналітичний характер.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальне вікно читання повної статті / рецепту -->
+  <div
+    id="article-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-parrilla-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="bg-white text-parrilla-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 animate-fade-in">
+      <!-- Верхня панель модального вікна -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-5 sm:px-8 py-4 border-b border-stone-100 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span id="modal-category" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-terracotta-100 text-terracotta-800"></span>
+          <span id="modal-date" class="text-xs text-stone-500"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyArticleLink()"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 hover:bg-stone-200 text-stone-700 transition flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-btn-text">Посилання</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeArticleModal()"
+            class="p-2 rounded-xl bg-stone-100 hover:bg-terracotta-100 text-stone-600 hover:text-terracotta-700 transition"
+            aria-label="Закрити статтю"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Тіло статті -->
+      <div class="p-5 sm:p-8 space-y-6">
+        <div class="space-y-3">
+          <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold leading-tight text-parrilla-900"></h2>
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-stone-500">
+            <span>Автор: <strong id="modal-author" class="text-stone-700"></strong></span>
+            <span>•</span>
+            <span id="modal-read-time"></span>
+            <span>•</span>
+            <span id="modal-region" class="text-terracotta-700 font-medium"></span>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden aspect-[16/9] bg-stone-100 border border-stone-200">
+          <img
+            id="modal-image"
+            src=""
+            alt=""
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null; this.src='https://placehold.co/960x540/2b211c/f5ebe0?text=chickin.club+%7C+%D0%90%D1%80%D0%B3%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0';"
+          />
+        </div>
+
+        <!-- Додатковий блок інгредієнтів / кроків, якщо це рецепт -->
+        <div id="modal-recipe-box" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-3">
+            <h3 class="font-bold text-sm uppercase tracking-wider text-amber-900">Параметри рецепту парильї</h3>
+            <div id="modal-recipe-meta" class="flex flex-wrap gap-3 text-xs font-semibold text-amber-800"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <h4 class="font-semibold text-sm text-parrilla-900 mb-2">Інгредієнти:</h4>
+              <ul id="modal-ingredients" class="list-disc list-inside space-y-1.5 text-sm text-stone-700"></ul>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm text-parrilla-900 mb-2">Послідовність приготування:</h4>
+              <ol id="modal-steps" class="list-decimal list-inside space-y-1.5 text-sm text-stone-700"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Основний текст статті -->
+        <div id="modal-body" class="space-y-4 text-stone-700 leading-relaxed text-sm sm:text-base"></div>
+
+        <!-- Теги -->
+        <div id="modal-tags" class="pt-4 border-t border-stone-100 flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Основна логіка багатосторінкового додатку chickin.club -->
+  <script>
+    // Встановлення поточного року у футері
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Стан застосунку
+    const state = {
+      currentPage: 'home', // 'home' | 'market' | 'recipes' | 'farms' | 'about'
+      selectedCategory: 'Усі',
+      searchQuery: '',
+      activeArticleId: null
+    };
+
+    // База публікацій: новини, ринок/експорт, рецепти асадо/кухні, ферми/SENASA
+    const ARTICLES = [
+      {
+        id: 'entre-rios-processing-growth',
+        page: 'market',
+        category: 'Ринок та Експорт',
+        badgeColor: 'bg-terracotta-100 text-terracotta-800',
+        title: 'Ентре-Ріос нарощує переробку бройлерів на 6,4% завдяки новим експортним лініям',
+        excerpt: 'Провінція Ентре-Ріос зміцнює позиції ключового хабу птахівництва Аргентини: модернізовані цехи в Консепсьйон-дель-Уругвай та Колон розширюють поставки на Близький Схід і в Чилі.',
+        date: '7 грудня 2026',
+        author: 'Мартін Сегура',
+        readTime: '5 хв читання',
+        region: 'Ентре-Ріос, Аргентина',
+        image: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1000&q=80',
+        tags: ['Ентре-Ріос', 'Експорт', 'Переробка', 'Бройлери'],
+        content: [
+          'Птахівничий сектор провінції Ентре-Ріос завершує сезон із помітним приростом потужностей у сегменті первинної та глибокої переробки м’яса птиці. Заводські лінії в околицях Консепсьйон-дель-Уругвай та Парани оновили системи охолодження й фасування, що дозволило збільшити вихід продукції з гарантованим збереженням холодового ланцюга.',
+          'Основний драйвер зростання — стабільний попит на цілі тушки та напівфабрикати з боку партнерів у Чилі, Перу та країнах Перської затоки. Водночас внутрішній ринок Аргентини продовжує обирати курятину як найдоступніше й універсальне джерело білка на тлі коливань цін на яловичину.',
+          'Аналітики галузі зазначають, що рентабельність переробних підприємств напряму залежить від логістичних витрат до портів Буенос-Айреса й Росаріо, а також від прогнозованості цін на кормову базу.'
+        ]
+      },
+      {
+        id: 'corn-soy-feed-outlook',
+        page: 'market',
+        category: 'Ринок та Експорт',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        title: 'Кормова база: ціни на кукурудзу та соєвий шрот визначають маржу ферм',
+        excerpt: 'Погодна ситуація в Пампі та котирування в Росаріо задають тон собівартості відгодівлі бройлерів на найближчий квартал.',
+        date: '4 грудня 2026',
+        author: 'Валерія Домінгес',
+        readTime: '4 хв читання',
+        region: 'Санта-Фе / Росаріо',
+        image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=1000&q=80',
+        tags: ['Кукурудза', 'Соя', 'Корми', 'Собівартість'],
+        content: [
+          'У структурі собівартості вирощування бройлера в Аргентині корми традиційно становлять близько 65–70%. Саме тому фермери уважно стежать за локальними котируваннями кукурудзи та соєвого шроту на ринку Росаріо.',
+          'Своєчасні дощі в центральних районах сформували сприятливіші очікування щодо врожайності пізньої кукурудзи, що частково знімає напругу для інтегрованих птахофабрик.',
+          'Незалежні господарства практикують форвардні закупівлі зерна та оптимізацію раціонів за амінокислотним профілем, щоб утримувати конверсію корму на конкурентному рівні.'
+        ]
+      },
+      {
+        id: 'pollo-a-la-parrilla-chimichurri',
+        page: 'recipes',
+        category: 'Рецепти Асадо та Кухня',
+        badgeColor: 'bg-red-100 text-red-800',
+        title: 'Польо а-ля парілья (Pollo a la Parrilla): соковита курка на жару з чимічуррі',
+        excerpt: 'Класичний недільний аргентинський сценарій біля мангалу: повільний жар кебрачо або деревної суміші, хрустка шкірка та ароматний соус чимічуррі.',
+        date: '2 грудня 2026',
+        author: 'Сантьяго Перейра',
+        readTime: '6 хв читання',
+        region: 'Буенос-Айрес / Парілья',
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1000&q=80',
+        tags: ['Асадо', 'Парілья', 'Чимічуррі', 'Рецепт'],
+        content: [
+          'На аргентинському асадо курка часто з’являється поруч із яловичиною та чорисо — і вимагає уваги до температури. Надто сильний жар швидко підрум’янить шкірку, залишивши м’ясо біля кістки сирим.',
+          'Секрет успіху полягає у помірному, рівномірному жарі вугілля та змащуванні шматків сумішшю олії, часнику, лимонного соку та зелені ближче до завершення приготування.',
+          'Подавайте курку одразу з решітки з класичним чимічуррі, половинками підпеченого лимона та свіжим хлібом.'
+        ],
+        recipe: {
+          prepTime: '25 хв підготовки',
+          cookTime: '55 хв на парільї',
+          portions: '4–6 порцій',
+          ingredients: [
+            '1,8 кг домашньої або фермерської курки (розділеної на стегна, гомілки та грудку)',
+            '4 ст. л. оливкової або соняшникової олії високої якості',
+            '1 пучок свіжої петрушки та 1 ч. л. сухого орегано',
+            '4 зубчики часнику, дрібно натерті або посічені',
+            '2 ст. л. винного оцту та сік 1 лимона',
+            'Крупна морська сіль та чорний перець за смаком'
+          ],
+          steps: [
+            'Змішайте рубану петрушку, часник, орегано, оцет, частину олії та дрібку солі для соусу чимічуррі; дайте настоятися 20 хвилин.',
+            'Підготуйте помірний жар на решітці парільї (рука над решіткою має комфортно триматися 5–6 секунд).',
+            'Посоліть шматки курки та викладіть шкірою вниз на помірний жар, періодично перевертаючи.',
+            'За 10 хвилин до готовності скропіть лимонним соком і додайте порцію чимічуррі до рум’яної скоринки.'
+          ]
+        }
+      },
+      {
+        id: 'milanesa-de-pollo-napolitana',
+        page: 'recipes',
+        category: 'Рецепти Асадо та Кухня',
+        badgeColor: 'bg-red-100 text-red-800',
+        title: 'Міланеса де польо: хрустка класика аргентинських бодегонів',
+        excerpt: 'Тонко відбиті курячі відбивні в паніруванні з приправленим яйцем та сухарями — базова страва домашньої кухні й локальних кафе.',
+        date: '29 листопада 2026',
+        author: 'Каміла Рохас',
+        readTime: '5 хв читання',
+        region: 'Буенос-Айрес',
+        image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=80',
+        tags: ['Міланеса', 'Кухня Аргентини', 'Рецепт'],
+        content: [
+          'Міланеса де польо в Аргентині — це справжня гастрономічна константа. Її подають із картоплею фрі, пюре, свіжим салатом або у форматі «наполітана» з томатним соусом і розплавленим сиром.',
+          'Щоб панірування трималося щільно й не відставало під час смаження, важливо ретельно обсушити філе паперовим рушником і злегка притиснути сухарі до м’яса.'
+        ],
+        recipe: {
+          prepTime: '20 хв',
+          cookTime: '12 хв',
+          portions: '4 порції',
+          ingredients: [
+            '600 г курячого філе (нарізаного тонкими пластинами)',
+            '2 яйця, 1 зубчик часнику, подрібнена петрушка, сіль та перець',
+            '150 г панірувальних сухарів (пан-раллядо)',
+            'Олія для смаження та часточки лимона для подачі'
+          ],
+          steps: [
+            'Злегка відбийте шматочки філе до рівномірної товщини близько 7–8 мм.',
+            'Збийте яйця з часником, петрушкою, сіллю та перцем.',
+            'Занурте кожен шматок у яєчну суміш, потім щільно обваляйте в сухарях.',
+            'Обсмажте до золотистої хрусткої скоринки, обсушіть на серветці та подавайте з лимоном.'
+          ]
+        }
+      },
+      {
+        id: 'senasa-biosecurity-standards',
+        page: 'farms',
+        category: 'Ферми та Якість',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        title: 'Стандарти SENASA та біобезпека на птахофермах: що перевіряють інспектори',
+        excerpt: 'Розбираємо протоколи моніторингу, санітарні бар’єри та простежуваність партій, які відкривають аргентинській курятині міжнародні ринки.',
+        date: '25 листопада 2026',
+        author: 'Др. Лукас Фернандес',
+        readTime: '6 хв читання',
+        region: 'Національний рівень / SENASA',
+        image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1000&q=80',
+        tags: ['SENASA', 'Біобезпека', 'Якість', 'Ферми'],
+        content: [
+          'Національна служба охорони здоров’я та якості агропродовольчої продукції (SENASA) відіграє ключову роль у підтримці високого епізоотичного статусу птахівництва Аргентини.',
+          'Під час інспекцій птахоферм оцінюються дезінфекційні зони на в’їзді, контроль доступу транспорту, якість води та кормів, мікроклімат у пташниках і ведення журналів вакцинації та ветеринарного супроводу.',
+          'Повна простежуваність від інкубаторного яйця до готової упаковки дозволяє швидко реагувати на будь-які відхилення та підтверджувати відповідність вимогам імпортерів.'
+        ]
+      },
+      {
+        id: 'buenos-aires-cold-chain-logistics',
+        page: 'farms',
+        category: 'Ферми та Якість',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        title: 'Холодовий ланцюг і якість охолодженої курятини в агломерації Буенос-Айреса',
+        excerpt: 'Як сучасні рефрижераторні перевезення та температурні датчики зберігають свіжість м’яса птиці від заводу до прилавка.',
+        date: '20 листопада 2026',
+        author: 'Марія Естела Гомес',
+        readTime: '4 хв читання',
+        region: 'Провінція Буенос-Айрес',
+        image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80',
+        tags: ['Холодовий ланцюг', 'Якість', 'Буенос-Айрес', 'Логістика'],
+        content: [
+          'Для охолодженої курятини стабільний температурний режим у межах від 0°C до +4°C є вирішальним фактором свіжості, текстури та безпеки продукту.',
+          'У великих міських агломераціях, зокрема в Великому Буенос-Айресі, дистриб’ютори впроваджують безперервний моніторинг температури у кузовах і на складах, мінімізуючи час між обвалюванням і реалізацією.'
+        ]
+      }
+    ];
+
+    // Дані для сторінки "Ринок та Експорт"
+    const MARKET_METRICS = [
+      { label: 'Виробництво бройлерів (оцінка)', value: '2,42 млн т/рік', delta: '+4,8% р/р', positive: true },
+      { label: 'Експорт курятини Аргентини', value: '218 тис. т', delta: '+7,2% до минулого періоду', positive: true },
+      { label: 'Кукурудза (базис Росаріо)', value: '$184 / т', delta: '-2,1% за тиждень', positive: true },
+      { label: 'Соєвий шрот (експортний коридор)', value: '$362 / т', delta: '+1,4% за тиждень', positive: false }
+    ];
+
+    const REGIONAL_HUBS = [
+      {
+        province: 'Ентре-Ріос',
+        share: '~52% сектору',
+        focus: 'Головний птахівничий кластер країни: велика концентрація ферм відгодівлі, інкубаторів та експортоорієнтованих переробних заводів.'
+      },
+      {
+        province: 'Буенос-Айрес',
+        share: '~28% сектору',
+        focus: 'Потужна переробна база, логістичні центри та найбільший ринок споживання свіжої й переробленої курятини.'
+      },
+      {
+        province: 'Санта-Фе та Кордова',
+        share: '~15% сектору',
+        focus: 'Зерновий і кормовий пояс: стабільне забезпечення кукурудзою, соєю та регіональна птахівнича переробка.'
+      }
+    ];
+
+    // Дані для сторінки "Ферми та Якість"
+    const QUALITY_PILLARS = [
+      {
+        title: 'Контроль та сертифікація SENASA',
+        desc: 'Регулярний ветеринарний нагляд, лабораторний моніторинг і сертифікація партій для внутрішнього ринку та закордонних поставок.'
+      },
+      {
+        title: 'Біобезпека господарств',
+        desc: 'Карантинні зони, контроль транспортних потоків, санітарна обробка та захист поголів’я від інфекційних ризиків.'
+      },
+      {
+        title: 'Якість кормів та мікроклімат',
+        desc: 'Збалансовані раціони на основі кукурудзи й сої, автоматизована вентиляція та комфортна щільність посадки птиці.'
+      },
+      {
+        title: 'Безперервний холодовий ланцюг',
+        desc: 'Контроль температури на всіх етапах — від забійно-переробного цеху до торговельних точок і експортних контейнерів.'
+      }
+    ];
+
+    // Навігація між сторінками без перезавантаження
+    function navigateTo(pageId) {
+      state.currentPage = pageId;
+      state.selectedCategory = 'Усі';
+      updateNavActiveState();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Оновлення активних станів у меню
+    function updateNavActiveState() {
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const isActive = btn.dataset.nav === state.currentPage;
+        btn.className = isActive
+          ? 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold bg-terracotta-50 text-terracotta-700 border border-terracotta-200 transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-stone-600 hover:text-parrilla-900 hover:bg-stone-100 transition-colors';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+        const isActive = btn.dataset.nav === state.currentPage;
+        btn.className = isActive
+          ? 'mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-50 text-terracotta-700 border border-terracotta-200'
+          : 'mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100';
+      });
+    }
+
+    // Перемикання мобільного меню
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = menu.classList.contains('hidden');
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.add('hidden');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    // Синхронізація та обробка пошуку
+    function handleSearchInput(query) {
+      state.searchQuery = query.trim().toLowerCase();
+      const desktopInput = document.getElementById('header-search-input');
+      const mobileInput = document.getElementById('mobile-search-input');
+      if (desktopInput && desktopInput.value !== query) desktopInput.value = query;
+      if (mobileInput && mobileInput.value !== query) mobileInput.value = query;
+
+      renderCurrentPage();
+    }
+
+    // Фільтрація статей за категорією та пошуковим запитом
+    function getFilteredArticles(baseList = ARTICLES) {
+      return baseList.filter((item) => {
+        const matchesCategory = state.selectedCategory === 'Усі' || item.category === state.selectedCategory;
+        if (!matchesCategory) return false;
+
+        if (!state.searchQuery) return true;
+        const haystack = [
+          item.title,
+          item.excerpt,
+          item.category,
+          item.region,
+          item.author,
+          ...(item.tags || []),
+          ...(item.content || [])
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(state.searchQuery);
+      });
+    }
+
+    // Рендер картки публікації
+    function renderArticleCard(article) {
+      const hasRecipeBadge = Boolean(article.recipe);
+      return `
+        <article class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group">
+          <div class="relative aspect-[16/10] bg-stone-100 overflow-hidden cursor-pointer" onclick="openArticleModal('${article.id}')">
+            <img
+              src="${article.image}"
+              alt="${escapeHtml(article.title)}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/2b211c/f5ebe0?text=chickin.club';"
+            />
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm ${article.badgeColor}">
+                ${escapeHtml(article.category)}
+              </span>
+              ${hasRecipeBadge ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-parrilla-900/85 text-gold-400">Рецепт</span>' : ''}
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-stone-400">
+                <span>${escapeHtml(article.date)}</span>
+                <span>${escapeHtml(article.region)}</span>
+              </div>
+              <h3
+                onclick="openArticleModal('${article.id}')"
+                class="font-serif text-lg sm:text-xl font-bold text-parrilla-900 group-hover:text-terracotta-600 transition-colors cursor-pointer line-clamp-2"
+              >
+                ${escapeHtml(article.title)}
+              </h3>
+              <p class="text-sm text-stone-600 line-clamp-3 leading-relaxed">
+                ${escapeHtml(article.excerpt)}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+              <span class="text-stone-500 font-medium">${escapeHtml(article.readTime)}</span>
+              <button
+                type="button"
+                onclick="openArticleModal('${article.id}')"
+                class="font-semibold text-terracotta-600 hover:text-terracotta-700 inline-flex items-center gap-1 transition"
+              >
+                Читати повністю
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Головна сторінка: Головна / Новини
+    function renderHomePage() {
+      const categories = ['Усі', 'Ринок та Експорт', 'Рецепти Асадо та Кухня', 'Ферми та Якість'];
+      const filtered = getFilteredArticles(ARTICLES);
+      const featured = ARTICLES[0];
+
+      return `
+        <div class="space-y-10 animate-fade-in">
+          <!-- Головний банер (Hero) -->
+          <section class="relative rounded-3xl overflow-hidden bg-parrilla-900 text-white border border-stone-800 shadow-lg">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
+                <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-500/20 text-terracotta-200 border border-terracotta-400/30">
+                  <span>Актуально в Аргентині</span>
+                  <span>•</span>
+                  <span>chickin.club</span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                  Курятина Аргентини: <span class="text-gold-400">ринок, експорт та вогонь парільї</span>
+                </h1>
+                <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                  Слідкуйте за новинами птахофабрик в Ентре-Ріосі та Буенос-Айресі, динамікою цін на кукурудзу і сою, стандартами SENASA та перевіреними рецептами приготування курки на асадо.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onclick="openArticleModal('${featured.id}')"
+                    class="px-5 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white font-semibold text-sm transition shadow-md"
+                  >
+                    Головний матеріал тижня
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateTo('recipes')"
+                    class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition"
+                  >
+                    Рецепти Асадо та Кухня
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[320px]">
+                <img
+                  src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80"
+                  alt="Приготування м'яса та страв на грилі в Аргентині"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/2b211c/f5ebe0?text=Asado+%7C+chickin.club';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-parrilla-900/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-parrilla-900/60 lg:to-transparent"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Швидкі тематичні картки-переходи між розділами -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button type="button" onclick="navigateTo('market')" class="text-left p-5 rounded-2xl bg-white border border-stone-200 hover:border-terracotta-300 hover:shadow-sm transition space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">01 / Ринок та Експорт</span>
+              <p class="font-bold text-base text-parrilla-900">Бройлери, корми та FOB</p>
+              <p class="text-xs text-stone-500">Росаріо, Ентре-Ріос та зовнішні поставки</p>
+            </button>
+            <button type="button" onclick="navigateTo('recipes')" class="text-left p-5 rounded-2xl bg-white border border-stone-200 hover:border-terracotta-300 hover:shadow-sm transition space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">02 / Кухня та Асадо</span>
+              <p class="font-bold text-base text-parrilla-900">Парілья, чимічуррі, міланеса</p>
+              <p class="text-xs text-stone-500">Рецепти та техніки жару</p>
+            </button>
+            <button type="button" onclick="navigateTo('farms')" class="text-left p-5 rounded-2xl bg-white border border-stone-200 hover:border-terracotta-300 hover:shadow-sm transition space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">03 / Ферми та Якість</span>
+              <p class="font-bold text-base text-parrilla-900">SENASA та холодовий ланцюг</p>
+              <p class="text-xs text-stone-500">Біобезпека та стандарти якості</p>
+            </button>
+            <button type="button" onclick="navigateTo('about')" class="text-left p-5 rounded-2xl bg-white border border-stone-200 hover:border-terracotta-300 hover:shadow-sm transition space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">04 / Проєкт</span>
+              <p class="font-bold text-base text-parrilla-900">Про chickin.club та контакти</p>
+              <p class="text-xs text-stone-500">Редакція, методологія й зв’язок</p>
+            </button>
+          </section>
+
+          <!-- Стрічка новин із фільтрами категорій -->
+          <section class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parrilla-900">Останні публікації</h2>
+                <p class="text-sm text-stone-500">Фільтруйте матеріали за напрямком або скористайтеся пошуком</p>
+              </div>
+
+              <!-- Горизонтальний список фільтрів -->
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                ${categories.map((cat) => {
+                  const active = state.selectedCategory === cat;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                        active
+                          ? 'bg-parrilla-900 text-white shadow-sm'
+                          : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
+                      }"
+                    >
+                      ${escapeHtml(cat)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${state.searchQuery ? `
+              <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-900">
+                <span>Результати пошуку за запитом: <strong>"${escapeHtml(state.searchQuery)}"</strong> (${filtered.length})</span>
+                <button type="button" onclick="clearSearch()" class="underline font-semibold hover:text-terracotta-700">Очистити</button>
+              </div>
+            ` : ''}
+
+            ${filtered.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${filtered.map(renderArticleCard).join('')}
+              </div>
+            ` : `
+              <div class="bg-white border border-stone-200 rounded-2xl p-10 text-center space-y-3">
+                <p class="font-serif text-xl font-bold text-parrilla-900">Публікацій за обраними критеріями не знайдено</p>
+                <p class="text-sm text-stone-500">Спробуйте змінити категорію або очистити пошуковий рядок.</p>
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition">
+                  Скинути фільтри
+                </button>
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    // Сторінка 2: Ринок та Експорт
+    function renderMarketPage() {
+      const marketArticles = getFilteredArticles(ARTICLES.filter((a) => a.category === 'Ринок та Експорт'));
+
+      return `
+        <div class="space-y-10 animate-fade-in">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Аналітика та торгівля</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parrilla-900">Ринок та Експорт курятини в Аргентині</h1>
+            <p class="text-sm sm:text-base text-stone-600 max-w-3xl">
+              Ключові індикатори поголів’я бройлерів, переробних потужностей в Ентре-Ріосі й Буенос-Айресі, експортної динаміки та цін на кормову кукурудзу і сою.
+            </p>
+          </div>
+
+          <!-- Показники ринку (Stats Cards) -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${MARKET_METRICS.map((m) => `
+              <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-2">
+                <p class="text-xs font-medium text-stone-500">${escapeHtml(m.label)}</p>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-parrilla-900">${escapeHtml(m.value)}</p>
+                <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                  m.positive ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'
+                }">
+                  ${escapeHtml(m.delta)}
+                </span>
+              </div>
+            `).join('')}
+          </section>
+
+          <!-- Регіональні кластери -->
+          <section class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-6">
+            <h2 class="font-serif text-2xl font-bold text-parrilla-900">Регіональні центри виробництва та переробки</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${REGIONAL_HUBS.map((hub) => `
+                <div class="p-5 rounded-2xl bg-[#faf7f4] border border-stone-200/80 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-base text-parrilla-900">${escapeHtml(hub.province)}</h3>
+                    <span class="text-xs font-bold text-terracotta-700 bg-terracotta-100 px-2.5 py-0.5 rounded-full">${escapeHtml(hub.share)}</span>
+                  </div>
+                  <p class="text-sm text-stone-600 leading-relaxed">${escapeHtml(hub.focus)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Матеріали розділу -->
+          <section class="space-y-5">
+            <h2 class="font-serif text-2xl font-bold text-parrilla-900">Огляди та новини ринку</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${marketArticles.map(renderArticleCard).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Сторінка 3: Рецепти Асадо та Кухня
+    function renderRecipesPage() {
+      const recipeArticles = getFilteredArticles(ARTICLES.filter((a) => a.category === 'Рецепти Асадо та Кухня'));
+
+      return `
+        <div class="space-y-10 animate-fade-in">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Гастрономія та вогонь</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parrilla-900">Рецепти Асадо та Кухня</h1>
+            <p class="text-sm sm:text-base text-stone-600 max-w-3xl">
+              Як правильно готувати курку на решітці парільї, поєднувати її з чимічуррі, лимоном і часником, а також готувати хрустку міланесу де польо.
+            </p>
+          </div>
+
+          <!-- Порада від майстра парільї -->
+          <div class="bg-gradient-to-r from-terracotta-50 to-amber-50 border border-terracotta-200/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Правило жару на парільї</p>
+              <p class="text-sm sm:text-base text-parrilla-900 font-medium">
+                Тримайте курку на помірному жарі та додавайте лимонний сік із зеленню ближче до фіналу, щоб уникнути підгоряння.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${recipeArticles.map(renderArticleCard).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Сторінка 4: Ферми та Якість
+    function renderFarmsPage() {
+      const farmArticles = getFilteredArticles(ARTICLES.filter((a) => a.category === 'Ферми та Якість'));
+
+      return `
+        <div class="space-y-10 animate-fade-in">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Ветеринарний контроль та стандарти</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parrilla-900">Ферми та Якість (SENASA)</h1>
+            <p class="text-sm sm:text-base text-stone-600 max-w-3xl">
+              Вимоги біобезпеки, нагляд служби SENASA, мікроклімат на фермах та дотримання холодового ланцюга від птахофабрики до покупця.
+            </p>
+          </div>
+
+          <section class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            ${QUALITY_PILLARS.map((pillar, idx) => `
+              <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm">
+                  0${idx + 1}
+                </span>
+                <h2 class="font-serif text-xl font-bold text-parrilla-900">${escapeHtml(pillar.title)}</h2>
+                <p class="text-sm text-stone-600 leading-relaxed">${escapeHtml(pillar.desc)}</p>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="space-y-5">
+            <h2 class="font-serif text-2xl font-bold text-parrilla-900">Матеріали про стандарти та виробництво</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${farmArticles.map(renderArticleCard).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Сторінка 5: Про нас / Контакти
+    function renderAboutPage() {
+      return `
+        <div class="space-y-10 animate-fade-in">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Про медіапроєкт</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-parrilla-900">Про нас та контакти chickin.club</h1>
+            <p class="text-sm sm:text-base text-stone-600 max-w-3xl">
+              <strong>chickin.club</strong> об’єднує ринкову аналітику птахівництва Аргентини, огляди стандартів якості та культуру приготування курятини на асадо і в домашній кухні.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-4">
+              <h2 class="font-serif text-2xl font-bold text-parrilla-900">Наша місія</h2>
+              <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                Ми висвітлюємо ключові процеси у секторі курятини в Аргентині: від динаміки поголів’я бройлерів, переробки в Ентре-Ріосі й Буенос-Айресі та цін на кукурудзу і сою до вимог SENASA та традиційних рецептів чимічуррі й міланеси.
+              </p>
+              <div class="pt-2 space-y-2 text-sm text-stone-700">
+                <p><strong>Домен:</strong> chickin.club</p>
+                <p><strong>Електронна пошта редакції:</strong> redaccion@chickin.club</p>
+                <p><strong>Географічний фокус:</strong> Аргентина (Ентре-Ріос, Буенос-Айрес, Санта-Фе, Кордова)</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 space-y-4">
+              <h2 class="font-serif text-2xl font-bold text-parrilla-900">Написати в редакцію</h2>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Ваше ім’я</label>
+                  <input id="contact-name" type="text" required placeholder="Наприклад, Олена Коваленко" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:bg-white focus:border-terracotta-500" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Email</label>
+                  <input id="contact-email" type="email" required placeholder="name@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:bg-white focus:border-terracotta-500" />
+                </div>
+                <div>
+                  <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Повідомлення</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Поділіться новиною ринку, рецептом або запитанням для редакції..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:bg-white focus:border-terracotta-500"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm transition shadow-sm">
+                  Надіслати звернення
+                </button>
+                <div id="contact-feedback" class="hidden text-sm rounded-xl px-4 py-3 bg-emerald-50 border border-emerald-200 text-emerald-800"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Вибір активної сторінки для рендеру
+    function renderCurrentPage() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      switch (state.currentPage) {
+        case 'market':
+          root.innerHTML = renderMarketPage();
+          break;
+        case 'recipes':
+          root.innerHTML = renderRecipesPage();
+          break;
+        case 'farms':
+          root.innerHTML = renderFarmsPage();
+          break;
+        case 'about':
+          root.innerHTML = renderAboutPage();
+          break;
+        case 'home':
+        default:
+          root.innerHTML = renderHomePage();
+          break;
+      }
+    }
+
+    // Допоміжні дії з фільтрами та пошуком
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      renderCurrentPage();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const d = document.getElementById('header-search-input');
+      const m = document.getElementById('mobile-search-input');
+      if (d) d.value = '';
+      if (m) m.value = '';
+      renderCurrentPage();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'Усі';
+      clearSearch();
+    }
+
+    // Відкриття модального вікна зі статтею або рецептом
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find((a) => a.id === articleId);
+      if (!article) return;
+
+      state.activeArticleId = articleId;
+      document.getElementById('modal-category').textContent = article.category;
+      document.getElementById('modal-date').textContent = article.date;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-author').textContent = article.author;
+      document.getElementById('modal-read-time').textContent = article.readTime;
+      document.getElementById('modal-region').textContent = article.region;
+
+      const img = document.getElementById('modal-image');
+      img.src = article.image;
+      img.alt = article.title;
+
+      const recipeBox = document.getElementById('modal-recipe-box');
+      if (article.recipe) {
+        recipeBox.classList.remove('hidden');
+        document.getElementById('modal-recipe-meta').innerHTML = `
+          <span>⏱ ${escapeHtml(article.recipe.prepTime)}</span>
+          <span>🔥 ${escapeHtml(article.recipe.cookTime)}</span>
+          <span>🍽 ${escapeHtml(article.recipe.portions)}</span>
+        `;
+        document.getElementById('modal-ingredients').innerHTML = article.recipe.ingredients
+          .map((ing) => `<li>${escapeHtml(ing)}</li>`)
+          .join('');
+        document.getElementById('modal-steps').innerHTML = article.recipe.steps
+          .map((st) => `<li>${escapeHtml(st)}</li>`)
+          .join('');
+      } else {
+        recipeBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-body').innerHTML = article.content
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join('');
+
+      document.getElementById('modal-tags').innerHTML = (article.tags || [])
+        .map((tag) => `<span class="px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">#${escapeHtml(tag)}</span>`)
+        .join('');
+
+      document.getElementById('copy-btn-text').textContent = 'Посилання';
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      state.activeArticleId = null;
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'article-modal') {
+        closeArticleModal();
+      }
+    }
+
+    // Копіювання посилання на матеріал у буфер обміну
+    function copyArticleLink() {
+      const url = `https://chickin.club/#article-${state.activeArticleId || 'news'}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-btn-text').textContent = 'Скопійовано!';
+      } catch (err) {
+        document.getElementById('copy-btn-text').textContent = 'chickin.club';
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Обробка форми підписки на розсилку
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      const feedback = document.getElementById('newsletter-feedback');
+      const email = input.value.trim();
+      if (!email) return;
+
+      feedback.classList.remove('hidden');
+      feedback.textContent = `Дякуємо! Адресу ${email} додано до щотижневого дайджесту chickin.club (Аргентина).`;
+      input.value = '';
+    }
+
+    // Обробка контактної форми на сторінці "Про нас / Контакти"
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const feedback = document.getElementById('contact-feedback');
+      feedback.classList.remove('hidden');
+      feedback.textContent = `Дякуємо, ${name}! Ваше повідомлення надіслано редакції chickin.club.`;
+      event.target.reset();
+    }
+
+    // Екранування HTML для безпеки
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Закриття модального вікна за клавішею Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArticleModal();
+      }
+    });
+
+    // Початковий рендер
+    updateNavActiveState();
+    renderCurrentPage();
+  </script>
+</body>
+</html>
