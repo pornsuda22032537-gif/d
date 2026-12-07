@@ -1,0 +1,13 @@
+NEWSNEWS.PICS — SITIO HTML ESTÁTICO
+
+El archivo ZIP contiene index.html en la raíz, cinco secciones, seis notas, páginas institucionales y la carpeta assets. Los estilos están incluidos dentro de cada HTML para evitar que falte el diseño si la ruta de CSS cambia.
+
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprimí el ZIP.
+2. Subí TODOS los archivos y carpetas que aparecen dentro, directamente a la raíz del repositorio (no la carpeta contenedora).
+3. En GitHub, abrí Settings → Pages y configurá Deploy from a branch, rama main y carpeta /(root).
+4. Esperá la publicación y abrí la URL de Pages.
+
+En un hosting tradicional, subí el mismo contenido directamente a public_html.
+
+El formulario de contacto es demostrativo y no transmite datos. Fotografías y tipografías cargan desde Unsplash y Google Fonts.
