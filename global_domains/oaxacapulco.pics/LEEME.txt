@@ -1,0 +1,13 @@
+OAXACAPULCO.PICS — SITIO HTML ESTÁTICO
+
+Incluye portada, cinco secciones, nueve notas y páginas institucionales.
+
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprimí el ZIP.
+2. Subí todos los archivos y carpetas directamente a la raíz del repositorio (index.html debe quedar en la raíz).
+3. En Settings → Pages, elegí Deploy from a branch, la rama main y /(root).
+4. Para usar el dominio propio, agregalo en Custom domain y configurá los registros DNS en el proveedor del dominio.
+
+En otro hosting, subí el contenido directamente a public_html.
+
+El formulario de contacto es demostrativo y no envía datos. Las fotos y tipografías cargan desde Unsplash y Google Fonts.
