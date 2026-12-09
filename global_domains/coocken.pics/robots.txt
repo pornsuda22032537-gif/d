@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coocken.pics/sitemap.xml
