@@ -1,0 +1,13 @@
+NEWSI.CLICK — SITIO HTML ESTÁTICO
+
+Incluye portada, cinco secciones, ocho artículos, Quiénes somos, Contacto, Privacidad y Términos de uso.
+
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprimí el ZIP.
+2. Subí todos los archivos directamente a la raíz del repositorio; index.html debe quedar en la raíz.
+3. En Settings → Pages, elegí Deploy from a branch, la rama main y /(root).
+4. Para usar newsi.click, agregalo en Custom domain y configurá los registros DNS con tu proveedor.
+
+En un hosting tradicional, subí todo directamente a public_html.
+
+El formulario de contacto es demostrativo y no transmite datos. Antes de usar el sitio en producción, agregá datos de contacto verificados y conectá el formulario.
